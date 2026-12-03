@@ -4,18 +4,21 @@ Sito della lega: squadre, rose, crediti, calciatori e cambi.
 
 ## File
 - `dati/*.csv`: dati di partenza (3 dicembre 2026). Dopo una modifica: `node tools/genera-dati.js`.
-- `logica.js`: regole dei cambi. `node test.js` le controlla.
-- `config.js`: indirizzo dello script Google. Se vuoto il sito è in modalità prova.
+- `logica.js`: regole dei tagli. `node test.js` le controlla.
+- `storico.js`: tagli precedenti al sito, solo da consultare.
+- `config.js`: indirizzo dello script Google.
 - `google/Codice.gs`: generato, da incollare in Apps Script.
 
-## Attivare i cambi condivisi
-1. Creare un Foglio Google vuoto, poi Estensioni → Apps Script.
-2. Incollare il contenuto di `google/Codice.gs` e salvare.
-3. Esegui il deployment → Nuovo deployment → App web; esegui come "me", accesso "Chiunque".
-4. Copiare l'indirizzo che finisce con `/exec` in `config.js`.
+## Tagli
+Le richieste si possono inviare sempre e restano nel Foglio (scheda "Tagli"). Il primo giovedì del mese alle 13
+(ora italiana) alla prima apertura del sito vengono decise e rese visibili. Prima di quel momento va aggiornata la
+scheda "Classifica", che serve per le offerte in parità. Per ritirare una richiesta in attesa si cancella la sua riga.
 
-Se si rigenera `Codice.gs`, va reincollato e va pubblicata una nuova versione del deployment.
-I dati di partenza non vanno cambiati dopo il primo cambio registrato senza ricontrollare il Foglio "Cambi".
+## Aggiornare il programma Google
+Incollare `google/Codice.gs` in Apps Script, salvare, poi Esegui il deployment → Gestisci deployment →
+matita → Versione: Nuova versione → Esegui il deployment (l'indirizzo resta lo stesso).
+I dati di partenza non vanno cambiati dopo la prima pubblicazione senza ricontrollare la scheda "Tagli".
 
 ## Limiti
-Non ci sono password: chiunque apra il sito può registrare un cambio per qualsiasi squadra (scelta della lega).
+Non ci sono password: chiunque apra il sito può inviare richieste per qualsiasi squadra (scelta della lega).
+Chi ha accesso al Foglio può leggere le richieste prima della pubblicazione.

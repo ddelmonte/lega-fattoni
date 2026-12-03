@@ -2,7 +2,7 @@ const BASE = window.DATI;
 let operazioni = [];
 let { squadre, rose, calciatori } = BASE;
 let caricamento = '';
-const inProva = !window.URL_CAMBI;
+let programmaPronto = false; // vero solo se il programma Google è la versione con i tagli nascosti
 const app = document.getElementById('app');
 const RUOLI = { P: 'Portieri', D: 'Difensori', C: 'Centrocampisti', A: 'Attaccanti' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -86,93 +86,87 @@ function elenco() {
   aggiorna();
 }
 
-// ---- Cambi ----
-function aggiornaStato(nuove) {
-  operazioni = nuove;
+// ---- Tagli ----
+async function leggiTagli() {
+  const r = await (await fetch(window.URL_CAMBI)).json();
+  programmaPronto = r.versione === 2;
+  if (!programmaPronto) return;
+  operazioni = r.operazioni;
   ({ squadre, rose } = applica(BASE, operazioni));
 }
 
-async function leggiCambi() {
-  if (inProva) return aggiornaStato(JSON.parse(localStorage.getItem('cambi') || '[]'));
-  const r = await fetch(window.URL_CAMBI);
-  aggiornaStato((await r.json()).operazioni);
-}
-
-// Registra il cambio; restituisce il messaggio di errore, o '' se è andato a buon fine.
-async function registra(richiesta) {
-  const op = richiesta;
-  if (inProva) {
-    await leggiCambi();
-    const errore = controlla({ squadre, rose, calciatori }, op);
-    if (errore) return errore;
-    const nuove = [...operazioni, { ...op, data: new Date().toISOString() }];
-    localStorage.setItem('cambi', JSON.stringify(nuove));
-    aggiornaStato(nuove);
-    return '';
-  }
-  // text/plain evita il controllo preliminare del browser, che Apps Script non gestisce.
-  const r = await (await fetch(window.URL_CAMBI, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, // Il programma Google pubblicato chiede ancora "password" = nome squadra: va inviata finché non viene aggiornato.
-    body: JSON.stringify({ ...op, password: op.squadra }) })).json();
-  if (r.errore) return r.errore;
-  aggiornaStato(r.operazioni);
-  return '';
-}
-
-let scelta = ''; // squadra selezionata nella pagina Cambi
+let scelta = ''; // squadra selezionata nella pagina Tagli
 const nomeDi = id => calciatori.find(c => c.id === id)?.calciatore || id;
 const voce = c => `<option value="${esc(c.id)}">${esc(c.ruolo)} · ${esc(c.calciatore)} (${esc(c.club)})</option>`;
 const perRuolo = (a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || a.calciatore.localeCompare(b.calciatore, 'it');
+const giorno = d => new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
 
-function storico() {
-  const righe = [...operazioni].reverse().map(o => `<tr><td class="muted">${new Date(o.data).toLocaleDateString('it-IT')}</td>
-    <td><b>${esc(o.squadra)}</b><br>taglia ${esc(nomeDi(o.esce))}, prende ${esc(nomeDi(o.entra))}</td><td class="dove">${esc(o.costo)} cr.</td></tr>`).join('');
-  return `<h2>Cambi registrati</h2><div class="card">${righe ? `<table class="storico">${righe}</table>` : 'Ancora nessun cambio.'}</div>`;
-}
-
-function cambi(messaggio = '') {
-  const testa = `<h1>Cambi</h1><p class="sotto">Taglia un calciatore e prendine uno svincolato</p>
-    ${inProva ? '<p class="card avviso"><b>Modalità prova:</b> i cambi restano solo in questo browser. <button type="button" id="azzera">Cancella le prove</button></p>' : ''}
-    ${messaggio ? `<p class="card avviso" role="status">${esc(messaggio)}</p>` : ''}`;
+function tagli(messaggio = '') {
+  const testa = `<h1>Tagli</h1><p class="sotto">Le richieste restano nascoste e valgono da <b>giovedì ${giorno(pubblicazione(new Date()))} alle 13</b></p>
+    ${messaggio ? `<p class="card avviso" role="status">${esc(messaggio)}</p>` : ''}
+    ${!caricamento && !programmaPronto ? '<p class="card avviso">I tagli non sono ancora attivi: il programma Google va aggiornato.</p>' : ''}`;
   const selettore = `<div class="card modulo scelta"><label>Squadra<select id="sq"><option value="">Scegli…</option>${squadre.filter(s => s.stato === 'attiva')
     .map(s => `<option${s.squadra === scelta ? ' selected' : ''}>${esc(s.squadra)}</option>`).join('')}</select></label></div>`;
-  if (!scelta) {
-    app.innerHTML = testa + selettore + storico();
-  } else {
+  const regole = `<h2>Come si decide</h2><div class="card"><ol class="regole">
+    <li>Se più squadre chiedono lo stesso calciatore, vince l'offerta più alta.</li>
+    <li>A parità di offerta vince chi è più in basso in classifica.</li>
+    <li>Chi perde non taglia e non paga.</li>
+    <li>Più richieste per tagliare lo stesso calciatore sono alternative: passa la prima inviata che può vincere.</li>
+    <li>Se le offerte vincenti superano i crediti, si scartano le ultime inviate.</li>
+    <li>Rimandare la stessa coppia di calciatori sostituisce l'offerta precedente.</li></ol></div>`;
+  let modulo = '';
+  if (scelta && programmaPronto) {
     const s = squadre.find(x => x.squadra === scelta);
-    const mia = rosaDi(s.squadra).sort(perRuolo);
     const liberi = calciatori.filter(c => !c.fuori_lista && !rose.some(r => r.id === c.id)).sort(perRuolo);
-    app.innerHTML = testa + selettore + `<form class="card modulo" id="cambio">
+    modulo = `<form class="card modulo" id="taglio">
       <h3>${esc(s.squadra)} · ${esc(s.crediti)} crediti</h3>
-      <label>Chi tagli<select id="esce" required><option value="">Scegli…</option>${mia.map(voce).join('')}</select></label>
+      <label>Chi tagli<select id="esce" required><option value="">Scegli…</option>${rosaDi(s.squadra).sort(perRuolo).map(voce).join('')}</select></label>
       <label>Chi prendi<select id="entra" required><option value="">Scegli…</option>${liberi.map(voce).join('')}</select></label>
-      <label>Quanti crediti paghi<input id="costo" type="number" min="0" max="${esc(s.crediti)}" step="1" required></label>
-      <button>Conferma il cambio</button></form>` + storico();
-    const modulo = document.getElementById('cambio');
-    modulo.onsubmit = async e => {
-      e.preventDefault();
-      const op = { squadra: s.squadra, esce: document.getElementById('esce').value, entra: document.getElementById('entra').value, costo: Number(document.getElementById('costo').value) };
-      if (!confirm(`${op.squadra}: tagli ${nomeDi(op.esce)}, prendi ${nomeDi(op.entra)} e paghi ${op.costo} crediti. Confermi?`)) return;
-      modulo.querySelector('button').disabled = true;
-      let errore;
-      try { errore = await registra(op); } catch { errore = 'Collegamento non riuscito. Controlla qui sotto se il cambio risulta prima di riprovare.'; }
-      cambi(errore || 'Cambio registrato.');
-    };
+      <label>Quanti crediti offri<input id="offerta" type="number" min="0" max="${esc(s.crediti)}" step="1" required></label>
+      <button>Invia la richiesta</button></form>`;
   }
-  document.getElementById('sq').onchange = e => { scelta = e.target.value; cambi(); };
-  const azzera = document.getElementById('azzera');
-  if (azzera) azzera.onclick = () => { localStorage.removeItem('cambi'); aggiornaStato([]); cambi('Prove cancellate.'); };
+  app.innerHTML = testa + selettore + modulo + regole;
+  document.getElementById('sq').onchange = e => { scelta = e.target.value; tagli(); };
+  const form = document.getElementById('taglio');
+  if (!form) return;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const r = { squadra: scelta, esce: document.getElementById('esce').value, entra: document.getElementById('entra').value, offerta: Number(document.getElementById('offerta').value) };
+    if (!confirm(`${r.squadra}: tagli ${nomeDi(r.esce)}, chiedi ${nomeDi(r.entra)} e offri ${r.offerta} crediti. Confermi?`)) return;
+    form.querySelector('button').disabled = true;
+    let esito;
+    try {
+      // text/plain evita il controllo preliminare del browser, che Apps Script non gestisce.
+      const risposta = await (await fetch(window.URL_CAMBI, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(r) })).json();
+      esito = risposta.errore || `Richiesta inviata. L'esito si vedrà giovedì ${giorno(risposta.pubblicazione)} alle 13.`;
+    } catch { esito = 'Collegamento non riuscito: non è certo che la richiesta sia arrivata. Puoi rimandarla, un doppione non conta due volte.'; }
+    tagli(esito);
+  };
+}
+
+function archivio() {
+  const tabella = righe => `<div class="card scorri"><table class="archivio"><tr><th>Data</th><th>Squadra</th><th>Tagliato</th><th>Preso</th><th>Offerta</th><th>Note</th></tr>${righe}</table></div>`;
+  const riga = (c, annullata) => `<tr${annullata ? ' class="annullata"' : ''}>${c.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
+  const gruppi = [...new Set(operazioni.map(o => o.pubblicazione))].sort().reverse();
+  const nuovi = gruppi.map((g, i) => `<h2>Tagli del ${giorno(g)} ${i === 0 ? '<span class="nuovo">NUOVI</span>' : ''}</h2>
+    <div class="${i === 0 ? 'evidenza' : ''}">${tabella(operazioni.filter(o => o.pubblicazione === g)
+      .sort((a, b) => a.squadra.localeCompare(b.squadra, 'it'))
+      .map(o => riga([new Date(o.data).toLocaleDateString('it-IT'), o.squadra, nomeDi(o.esce), nomeDi(o.entra), o.offerta, o.motivo], o.esito !== 'ok')).join(''))}</div>`).join('');
+  app.innerHTML = `<h1>Archivio tagli</h1><p class="sotto">Le nuove richieste compaiono il primo giovedì del mese alle 13</p>${nuovi}
+    <h2>Tagli precedenti</h2>${tabella([...window.STORICO].reverse().map(r => riga(r, /annullat/i.test(r[3] + r[5]))).join(''))}`;
 }
 
 function vai() {
   const [, pagina, arg] = location.hash.split('/');
   if (pagina === 'squadra') squadra(decodeURIComponent(arg || ''));
   else if (pagina === 'calciatori') elenco();
-  else if (pagina === 'cambi') cambi();
+  else if (pagina === 'tagli') tagli();
+  else if (pagina === 'archivio') archivio();
   else home();
   if (caricamento) app.insertAdjacentHTML('afterbegin', `<p class="card avviso">${caricamento}</p>`);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', vai);
-caricamento = 'Carico i cambi…';
+caricamento = 'Carico i tagli…';
 vai();
-leggiCambi().then(() => { caricamento = ''; }, () => { caricamento = 'Non riesco a leggere i cambi: rose e crediti potrebbero non essere aggiornati.'; }).then(vai);
+leggiTagli().then(() => { caricamento = ''; }, () => { caricamento = 'Non riesco a leggere i tagli: rose e crediti potrebbero non essere aggiornati.'; }).then(vai);

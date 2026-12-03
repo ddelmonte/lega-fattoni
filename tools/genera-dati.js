@@ -21,6 +21,8 @@ fs.mkdirSync(path.join(root, 'google'), { recursive: true });
 fs.writeFileSync(path.join(root, 'google', 'Codice.gs'), [
   '// File generato da tools/genera-dati.js: non modificare a mano.',
   'const BASE = ' + JSON.stringify(dati) + ';',
+  // Classifica di partenza (11ª giornata), copiata nella scheda "Classifica".
+  'const CLASSIFICA = ["CUBA LIBRE","longobarda","Guinness team","Stella Rossa","Stokazzo FC","spiderpork","SuperPippo Team","Patapata"];',
   leggi('logica.js').replace(/^if \(typeof module.*$/m, ''),
   leggi('tools/script-google.js'),
 ].join('\n'));

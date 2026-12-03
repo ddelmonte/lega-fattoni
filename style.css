@@ -53,4 +53,11 @@ button:disabled { opacity: .5; }
 button.secondario { background: #fff; color: #000; border: 1px solid #000; }
 .scelta { margin-bottom: 14px; }
 .avviso { margin: 0 0 14px; max-width: 520px; }
-.storico td:first-child { width: 90px; }
+.regole { margin: 0; padding-left: 20px; }
+.scorri { overflow-x: auto; }
+.archivio th { text-align: left; padding: 4px; border-bottom: 2px solid #000; }
+.archivio td:first-child { width: auto; white-space: nowrap; }
+.archivio .annullata td { color: #666; text-decoration: line-through; }
+.archivio .annullata td:last-child { text-decoration: none; }
+.evidenza .card { background: #ffb347; border: 3px solid #000; }
+.nuovo { background: #000; color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 14px; vertical-align: middle; }
