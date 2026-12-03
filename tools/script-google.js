@@ -28,7 +28,6 @@ function doPost(e) {
   blocco.waitLock(20000); // un cambio alla volta
   try {
     const r = JSON.parse(e.postData.contents);
-    if (!passwordGiusta(r.squadra, r.password)) return risposta_({ errore: 'Password sbagliata.' });
     const op = { squadra: String(r.squadra), esce: String(r.esce), entra: String(r.entra), costo: r.costo };
     const operazioni = leggi_();
     const stato = applica(BASE, operazioni);

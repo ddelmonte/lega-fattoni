@@ -100,10 +100,10 @@ async function leggiCambi() {
 
 // Registra il cambio; restituisce il messaggio di errore, o '' se è andato a buon fine.
 async function registra(richiesta) {
-  const { password, ...op } = richiesta;
+  const op = richiesta;
   if (inProva) {
     await leggiCambi();
-    const errore = passwordGiusta(op.squadra, password) ? controlla({ squadre, rose, calciatori }, op) : 'Password sbagliata.';
+    const errore = controlla({ squadre, rose, calciatori }, op);
     if (errore) return errore;
     const nuove = [...operazioni, { ...op, data: new Date().toISOString() }];
     localStorage.setItem('cambi', JSON.stringify(nuove));
@@ -111,13 +111,14 @@ async function registra(richiesta) {
     return '';
   }
   // text/plain evita il controllo preliminare del browser, che Apps Script non gestisce.
-  const r = await (await fetch(window.URL_CAMBI, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(richiesta) })).json();
+  const r = await (await fetch(window.URL_CAMBI, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, // Il programma Google pubblicato chiede ancora "password" = nome squadra: va inviata finché non viene aggiornato.
+    body: JSON.stringify({ ...op, password: op.squadra }) })).json();
   if (r.errore) return r.errore;
   aggiornaStato(r.operazioni);
   return '';
 }
 
-let accesso = null; // { squadra, password }, solo finché la pagina resta aperta
+let scelta = ''; // squadra selezionata nella pagina Cambi
 const nomeDi = id => calciatori.find(c => c.id === id)?.calciatore || id;
 const voce = c => `<option value="${esc(c.id)}">${esc(c.ruolo)} · ${esc(c.calciatore)} (${esc(c.club)})</option>`;
 const perRuolo = (a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || a.calciatore.localeCompare(b.calciatore, 'it');
@@ -132,33 +133,24 @@ function cambi(messaggio = '') {
   const testa = `<h1>Cambi</h1><p class="sotto">Taglia un calciatore e prendine uno svincolato</p>
     ${inProva ? '<p class="card avviso"><b>Modalità prova:</b> i cambi restano solo in questo browser. <button type="button" id="azzera">Cancella le prove</button></p>' : ''}
     ${messaggio ? `<p class="card avviso" role="status">${esc(messaggio)}</p>` : ''}`;
-  if (!accesso) {
-    app.innerHTML = testa + `<form class="card modulo" id="entrata">
-      <label>Squadra<select id="sq">${squadre.filter(s => s.stato === 'attiva').map(s => `<option>${esc(s.squadra)}</option>`).join('')}</select></label>
-      <label>Password<input id="pw" type="password" required autocomplete="off"></label>
-      <button>Entra</button></form>` + storico();
-    document.getElementById('entrata').onsubmit = e => {
-      e.preventDefault();
-      const squadra = document.getElementById('sq').value, password = document.getElementById('pw').value;
-      if (!passwordGiusta(squadra, password)) return cambi('Password sbagliata.');
-      accesso = { squadra, password };
-      cambi();
-    };
+  const selettore = `<div class="card modulo scelta"><label>Squadra<select id="sq"><option value="">Scegli…</option>${squadre.filter(s => s.stato === 'attiva')
+    .map(s => `<option${s.squadra === scelta ? ' selected' : ''}>${esc(s.squadra)}</option>`).join('')}</select></label></div>`;
+  if (!scelta) {
+    app.innerHTML = testa + selettore + storico();
   } else {
-    const s = squadre.find(x => x.squadra === accesso.squadra);
+    const s = squadre.find(x => x.squadra === scelta);
     const mia = rosaDi(s.squadra).sort(perRuolo);
     const liberi = calciatori.filter(c => !c.fuori_lista && !rose.some(r => r.id === c.id)).sort(perRuolo);
-    app.innerHTML = testa + `<form class="card modulo" id="cambio">
+    app.innerHTML = testa + selettore + `<form class="card modulo" id="cambio">
       <h3>${esc(s.squadra)} · ${esc(s.crediti)} crediti</h3>
       <label>Chi tagli<select id="esce" required><option value="">Scegli…</option>${mia.map(voce).join('')}</select></label>
       <label>Chi prendi<select id="entra" required><option value="">Scegli…</option>${liberi.map(voce).join('')}</select></label>
       <label>Quanti crediti paghi<input id="costo" type="number" min="0" max="${esc(s.crediti)}" step="1" required></label>
-      <button>Conferma il cambio</button> <button type="button" id="esci" class="secondario">Esci</button></form>` + storico();
-    document.getElementById('esci').onclick = () => { accesso = null; cambi(); };
+      <button>Conferma il cambio</button></form>` + storico();
     const modulo = document.getElementById('cambio');
     modulo.onsubmit = async e => {
       e.preventDefault();
-      const op = { ...accesso, esce: document.getElementById('esce').value, entra: document.getElementById('entra').value, costo: Number(document.getElementById('costo').value) };
+      const op = { squadra: s.squadra, esce: document.getElementById('esce').value, entra: document.getElementById('entra').value, costo: Number(document.getElementById('costo').value) };
       if (!confirm(`${op.squadra}: tagli ${nomeDi(op.esce)}, prendi ${nomeDi(op.entra)} e paghi ${op.costo} crediti. Confermi?`)) return;
       modulo.querySelector('button').disabled = true;
       let errore;
@@ -166,6 +158,7 @@ function cambi(messaggio = '') {
       cambi(errore || 'Cambio registrato.');
     };
   }
+  document.getElementById('sq').onchange = e => { scelta = e.target.value; cambi(); };
   const azzera = document.getElementById('azzera');
   if (azzera) azzera.onclick = () => { localStorage.removeItem('cambi'); aggiornaStato([]); cambi('Prove cancellate.'); };
 }

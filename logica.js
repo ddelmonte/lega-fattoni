@@ -1,9 +1,5 @@
 // Regole dei cambi, usate sia dal sito sia dallo script di Google (vedi tools/genera-dati.js).
 // base = { squadre, rose, calciatori }; operazione = { squadra, esce, entra, costo } (esce/entra = id).
-function passwordGiusta(squadra, password) {
-  return String(password).trim().toLowerCase() === String(squadra).trim().toLowerCase();
-}
-
 function controlla(stato, op) {
   const s = stato.squadre.find(x => x.squadra === op.squadra);
   if (!s || s.stato !== 'attiva') return 'Questa squadra non può fare cambi.';
@@ -34,4 +30,4 @@ function applica(base, operazioni) {
   return stato;
 }
 
-if (typeof module !== 'undefined') module.exports = { passwordGiusta, controlla, applica };
+if (typeof module !== 'undefined') module.exports = { controlla, applica };

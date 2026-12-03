@@ -1,11 +1,9 @@
 const assert = require('assert');
-const { passwordGiusta, controlla, applica } = require('./logica.js');
+const { controlla, applica } = require('./logica.js');
 global.window = {}; require('./dati.js');
 const base = window.DATI;
 const id = (n) => base.calciatori.find(c => c.calciatore === n).id;
 const op = { squadra: 'Patapata', esce: base.rose.find(r => r.squadra === 'Patapata').id, entra: id('Ellertsson'), costo: 2 };
-assert(passwordGiusta('Stella Rossa', ' stella rossa '));
-assert(!passwordGiusta('Stella Rossa', 'Patapata'));
 assert.strictEqual(controlla(base, op), '');
 const dopo = applica(base, [op]);
 assert.strictEqual(dopo.squadre.find(s => s.squadra === 'Patapata').crediti, 255);

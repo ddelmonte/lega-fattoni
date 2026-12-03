@@ -18,4 +18,4 @@ Se si rigenera `Codice.gs`, va reincollato e va pubblicata una nuova versione de
 I dati di partenza non vanno cambiati dopo il primo cambio registrato senza ricontrollare il Foglio "Cambi".
 
 ## Limiti
-La password di ogni squadra è il suo nome: protegge dagli errori, non da chi vuole fare i cambi di un altro.
+Non ci sono password: chiunque apra il sito può registrare un cambio per qualsiasi squadra (scelta della lega).
