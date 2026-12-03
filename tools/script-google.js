@@ -14,12 +14,18 @@ function tagli_() {
   return scheda_('Tagli', [['data', 'squadra', 'id_esce', 'esce', 'id_entra', 'entra', 'offerta', 'pubblicazione', 'esito', 'motivo']]);
 }
 
-// Da aggiornare a mano prima di ogni pubblicazione: serve per le offerte in parità.
+// Classifica pubblicata sul sito: serve per le offerte in parità. { squadra: posizione }
+const URL_CLASSIFICA = 'https://ddelmonte.github.io/lega-fattoni/classifica.json';
 function posizioni_() {
-  const righe = scheda_('Classifica', [['posizione', 'squadra']].concat(CLASSIFICA.map((s, i) => [i + 1, s]))).getDataRange().getValues().slice(1);
+  const righe = JSON.parse(UrlFetchApp.fetch(URL_CLASSIFICA + '?t=' + Date.now()).getContentText()).righe;
   const p = {};
-  righe.forEach(r => { if (r[1]) p[String(r[1]).trim()] = Number(r[0]); });
+  righe.forEach((r, i) => { p[r[0]] = i + 1; });
   return p;
+}
+
+// Da eseguire una volta dall'editor per autorizzare la lettura della classifica.
+function autorizza() {
+  Logger.log(posizioni_());
 }
 
 function leggi_() {
@@ -31,9 +37,11 @@ function leggi_() {
 
 // Decide i gruppi la cui ora di pubblicazione è passata e scrive l'esito, che poi non cambia più.
 function pubblica_() {
-  const posizioni = posizioni_();
   let tutte = leggi_();
   const scadute = tutte.filter(o => !o.esito && new Date(o.pubblicazione) <= new Date());
+  if (!scadute.length) return tutte;
+  let posizioni; // se non si legge, non si decide nulla e si riprova alla visita successiva
+  try { posizioni = posizioni_(); } catch (e) { return tutte; }
   const gruppi = scadute.map(o => o.pubblicazione).filter((g, i, a) => a.indexOf(g) === i).sort();
   gruppi.forEach(g => {
     const stato = applica(BASE, tutte);

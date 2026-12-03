@@ -11,8 +11,11 @@ Sito della lega: squadre, rose, crediti, calciatori e cambi.
 
 ## Tagli
 Le richieste si possono inviare sempre e restano nel Foglio (scheda "Tagli"). Il primo giovedì del mese alle 13
-(ora italiana) alla prima apertura del sito vengono decise e rese visibili. Prima di quel momento va aggiornata la
-scheda "Classifica", che serve per le offerte in parità. Per ritirare una richiesta in attesa si cancella la sua riga.
+(ora italiana) alla prima apertura del sito vengono decise e rese visibili. Per le offerte in parità il programma
+legge `classifica.json` dal sito. Per ritirare una richiesta in attesa si cancella la sua riga.
+
+## Classifica
+`classifica.json` si aggiorna ogni settimana copiando la classifica di Leghe Fantacalcio.
 
 ## Aggiornare il programma Google
 Incollare `google/Codice.gs` in Apps Script, salvare, poi Esegui il deployment → Gestisci deployment →

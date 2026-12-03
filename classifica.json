@@ -1,0 +1,15 @@
+{
+  "giornata": 11,
+  "aggiornata": "2026-12-03",
+  "colonne": ["squadra", "g", "v", "n", "p", "gf", "gs", "pt", "fpt"],
+  "righe": [
+    ["CUBA LIBRE", 11, 7, 2, 2, 42, 25, 23, 864],
+    ["longobarda", 11, 7, 1, 3, 39, 34, 22, 852.5],
+    ["Guinness team", 11, 7, 1, 3, 34, 17, 22, 828.5],
+    ["Stella Rossa", 11, 5, 2, 4, 29, 28, 17, 822],
+    ["Stokazzo FC", 11, 3, 3, 5, 19, 27, 12, 771],
+    ["spiderpork", 11, 3, 2, 6, 18, 26, 11, 766.5],
+    ["SuperPippo Team", 11, 2, 3, 6, 15, 27, 9, 759.5],
+    ["Patapata", 11, 2, 2, 7, 21, 33, 8, 784]
+  ]
+}

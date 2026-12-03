@@ -53,6 +53,9 @@ button:disabled { opacity: .5; }
 button.secondario { background: #fff; color: #000; border: 1px solid #000; }
 .scelta { margin-bottom: 14px; }
 .avviso { margin: 0 0 14px; max-width: 520px; }
+.classifica th { text-align: left; padding: 4px; border-bottom: 2px solid #000; }
+.classifica .n, .classifica th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+.classifica .punti { font-weight: 700; }
 .regole { margin: 0; padding-left: 20px; }
 .scorri { overflow-x: auto; }
 .archivio th { text-align: left; padding: 4px; border-bottom: 2px solid #000; }

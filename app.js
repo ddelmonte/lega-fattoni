@@ -22,6 +22,16 @@ function scheda(s) {
 
 const PREMI = [['🏆', 'Vincitore'], ['🥈', 'Secondo'], ['💩', 'Ultimo']];
 
+// Letta da classifica.json, aggiornata a mano ogni settimana.
+let classifica = null;
+function tabellaClassifica() {
+  if (!classifica) return '';
+  const righe = classifica.righe.map(([nome, ...n], i) => `<tr><td>${i + 1}</td><td><a href="${linkSquadra(nome)}"><b>${esc(nome)}</b></a></td>${
+    [n[0], n[1], n[2], n[3], n[4], n[5], n[6], n[7]].map((x, k) => `<td class="n${k === 6 ? ' punti' : ''}">${esc(x.toLocaleString('it-IT'))}</td>`).join('')}</tr>`).join('');
+  return `<h1>Classifica attuale</h1><p class="sotto">Dopo la ${esc(classifica.giornata)}ª giornata di lega, aggiornata il ${new Date(classifica.aggiornata).toLocaleDateString('it-IT')}</p>
+    <div class="card scorri"><table class="classifica"><tr><th>#</th><th>Squadra</th><th title="Giocate">G</th><th title="Vinte">V</th><th title="Pareggiate">N</th><th title="Perse">P</th><th title="Gol fatti">GF</th><th title="Gol subiti">GS</th><th title="Punti">Pt</th><th title="Fantapunti totali">FPt</th></tr>${righe}</table></div>`;
+}
+
 // Una riga per squadra presente nell'albo o nella lega, ordinata per vittorie, poi secondi posti, poi meno ultimi.
 function bacheca() {
   const nomi = [...new Set([...squadre.map(s => s.squadra), ...window.ALBO.flatMap(r => r.slice(1))])];
@@ -38,7 +48,7 @@ function bacheca() {
 function home() {
   const attive = squadre.filter(s => s.stato === 'attiva').sort((a, b) => b.crediti - a.crediti);
   const ferme = squadre.filter(s => s.stato !== 'attiva');
-  app.innerHTML = `${bacheca()}<h2>Le squadre</h2><p class="sotto">Ordinate per crediti disponibili</p>
+  app.innerHTML = `${tabellaClassifica()}${bacheca().replace('<h1>Bacheca</h1>', '<h2>Bacheca</h2>')}<h2>Le squadre</h2><p class="sotto">Ordinate per crediti disponibili</p>
     <div class="griglia">${attive.map(scheda).join('')}</div>
     <h2>Squadre storiche</h2><div class="griglia">${ferme.map(scheda).join('')}</div>`;
 }
@@ -167,6 +177,7 @@ function vai() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', vai);
+fetch('classifica.json', { cache: 'no-cache' }).then(r => r.json()).then(c => { classifica = c; if (!location.hash.split('/')[1]) vai(); }).catch(() => {});
 caricamento = 'Carico i tagli…';
 vai();
 leggiTagli().then(() => { caricamento = ''; }, () => { caricamento = 'Non riesco a leggere i tagli: rose e crediti potrebbero non essere aggiornati.'; }).then(vai);
