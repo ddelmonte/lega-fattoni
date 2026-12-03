@@ -157,13 +157,19 @@ function tagli(messaggio = '') {
 function archivio() {
   const tabella = righe => `<div class="card scorri"><table class="archivio"><tr><th>Data</th><th>Squadra</th><th>Tagliato</th><th>Preso</th><th>Offerta</th><th>Note</th></tr>${righe}</table></div>`;
   const riga = (c, annullata) => `<tr${annullata ? ' class="annullata"' : ''}>${c.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
-  const gruppi = [...new Set(operazioni.map(o => o.pubblicazione))].sort().reverse();
-  const nuovi = gruppi.map((g, i) => `<h2>Tagli del ${giorno(g)} ${i === 0 ? '<span class="nuovo">NUOVI</span>' : ''}</h2>
-    <div class="${i === 0 ? 'evidenza' : ''}">${tabella(operazioni.filter(o => o.pubblicazione === g)
-      .sort((a, b) => a.squadra.localeCompare(b.squadra, 'it'))
-      .map(o => riga([new Date(o.data).toLocaleDateString('it-IT'), o.squadra, nomeDi(o.esce), nomeDi(o.entra), o.offerta, o.motivo], o.esito !== 'ok')).join(''))}</div>`).join('');
+  // L'ultimo gruppo pubblicato (dal sito o, finché non ce ne sono, dal vecchio Foglio) resta evidenziato.
+  const passati = window.STORICO.filter(r => new Date(r[6]) <= new Date());
+  const ultimo = [...operazioni.map(o => o.pubblicazione), ...passati.map(r => r[6])].sort().pop();
+  const blocco = (g, righe) => `<h2>Tagli del ${giorno(g)} ${g === ultimo ? '<span class="nuovo">NUOVI</span>' : ''}</h2>
+    <div class="${g === ultimo ? 'evidenza' : ''}">${tabella(righe)}</div>`;
+  const rigaVecchia = r => riga(r.slice(0, 6), /annullat/i.test(r[3] + r[5]));
+  const nuovi = [...new Set(operazioni.map(o => o.pubblicazione))].sort().reverse().map(g => blocco(g, operazioni.filter(o => o.pubblicazione === g)
+    .sort((a, b) => a.squadra.localeCompare(b.squadra, 'it'))
+    .map(o => riga([new Date(o.data).toLocaleDateString('it-IT'), o.squadra, nomeDi(o.esce), nomeDi(o.entra), o.offerta, o.motivo], o.esito !== 'ok')).join(''))).join('');
+  const inEvidenza = passati.filter(r => r[6] === ultimo).reverse();
   app.innerHTML = `<h1>Archivio tagli</h1><p class="sotto">Le nuove richieste compaiono il primo giovedì del mese alle 13</p>${nuovi}
-    <h2>Tagli precedenti</h2>${tabella([...window.STORICO].reverse().map(r => riga(r, /annullat/i.test(r[3] + r[5]))).join(''))}`;
+    ${inEvidenza.length ? blocco(ultimo, inEvidenza.map(rigaVecchia).join('')) : ''}
+    <h2>Tagli precedenti</h2>${tabella(passati.filter(r => r[6] !== ultimo).reverse().map(rigaVecchia).join(''))}`;
 }
 
 function vai() {

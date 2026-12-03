@@ -5,7 +5,7 @@ Sito della lega: squadre, rose, crediti, calciatori e cambi.
 ## File
 - `dati/*.csv`: dati di partenza (3 dicembre 2026). Dopo una modifica: `node tools/genera-dati.js`.
 - `logica.js`: regole dei tagli. `node test.js` le controlla.
-- `storico.js`: tagli precedenti al sito, solo da consultare.
+- `storico.js`: tagli precedenti al sito, solo da consultare (`node tools/storico.js file.csv`, CSV completo del Foglio TAGLI).
 - `config.js`: indirizzo dello script Google.
 - `google/Codice.gs`: generato, da incollare in Apps Script.
 
