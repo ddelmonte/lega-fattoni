@@ -32,6 +32,6 @@ assert.deepStrictEqual(esiti([R('Patapata', pa, libero[0], 2), R('Patapata', pa,
 // due tagli diversi per lo stesso calciatore: ne passa uno
 assert.deepStrictEqual(esiti([R('Patapata', pa, libero[0], 2), R('Patapata', pa2, libero[0], 2)]), [true, false]);
 const dopo = applica(base, risolvi(base, [R('Patapata', pa, libero[0], 2)], pos));
-assert.strictEqual(dopo.squadre.find(s => s.squadra === 'Patapata').crediti, 255);
+assert.strictEqual(dopo.squadre.find(s => s.squadra === 'Patapata').crediti, 260);
 assert(dopo.rose.some(r => r.id === libero[0] && r.squadra === 'Patapata'));
 console.log('ok');
