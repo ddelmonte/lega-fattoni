@@ -240,13 +240,13 @@ window.STORICO = [
 ["03/11/2026","CUBA LIBRE","Dragusin","Provsgaard","2","","2026-11-05T12:00:00.000Z"],
 ["05/11/2026","longobarda","Castro","Lontani","1","","2026-11-05T12:00:00.000Z"],
 ["05/11/2026","Stokazzo FC","volpato","fitz-jim","3","","2026-11-05T12:00:00.000Z"],
-["10/11/2026","longobarda","Vlasic","Njie","1","","2026-12-03T12:00:00.000Z"],
+["10/11/2026","longobarda","Vlasic","Njie","1","annullato","2026-12-03T12:00:00.000Z"],
 ["25/11/2026","CUBA LIBRE","Casadei","Koopmeiners","3","","2026-12-03T12:00:00.000Z"],
 ["25/11/2026","longobarda","ADAMS","Robinson","2","","2026-12-03T12:00:00.000Z"],
-["27/11/2026","Stokazzo FC","Samardzic","Elmas","1","","2026-12-03T12:00:00.000Z"],
+["27/11/2026","Stokazzo FC","Samardzic","Elmas","1","annullato","2026-12-03T12:00:00.000Z"],
 ["27/11/2026","Stokazzo FC","Samardzic","Zalewski","1","","2026-12-03T12:00:00.000Z"],
 ["27/11/2026","Stokazzo FC","Unai Gomez","Njie","6","","2026-12-03T12:00:00.000Z"],
 ["30/11/2026","Guinness team","Atta","Elmas","3","","2026-12-03T12:00:00.000Z"],
 ["30/11/2026","Guinness team","Mendy","Bobcek Frosinone","10","","2026-12-03T12:00:00.000Z"],
-["02/12/2026","longobarda","Lontani","Bobček","3","","2026-12-03T12:00:00.000Z"]
+["02/12/2026","longobarda","Lontani","Bobček","3","annullato","2026-12-03T12:00:00.000Z"]
 ];
