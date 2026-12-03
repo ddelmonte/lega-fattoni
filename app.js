@@ -37,7 +37,7 @@ function bacheca() {
   const nomi = [...new Set([...squadre.map(s => s.squadra), ...window.ALBO.flatMap(r => r.slice(1))])];
   const righe = nomi.map(nome => ({ nome, anni: PREMI.map((_, i) => window.ALBO.filter(r => r[i + 1] === nome).map(r => r[0])) }))
     .sort((a, b) => b.anni[0].length - a.anni[0].length || b.anni[1].length - a.anni[1].length || a.anni[2].length - b.anni[2].length);
-  return `<h1>Bacheca</h1><p class="sotto">Passa sopra un simbolo (o toccalo) per vedere l'anno. A = apertura, C = clausura</p>
+  return `<h2>Bacheca</h2><p class="sotto">Passa sopra un simbolo (o toccalo) per vedere l'anno. A = apertura, C = clausura</p>
     <div class="card bacheca">${righe.map(({ nome, anni }) => `<div class="riga">
       <b>${squadre.some(s => s.squadra === nome) ? `<a href="${linkSquadra(nome)}">${esc(nome)}</a>` : esc(nome)}</b>
       <div class="premi">${PREMI.map(([simbolo, titolo], i) => anni[i].length ? `<span class="gruppo">${anni[i].map(anno =>
@@ -46,23 +46,27 @@ function bacheca() {
 }
 
 function home() {
+  app.innerHTML = tabellaClassifica() + bacheca();
+}
+
+function elencoSquadre() {
   const attive = squadre.filter(s => s.stato === 'attiva').sort((a, b) => b.crediti - a.crediti);
   const ferme = squadre.filter(s => s.stato !== 'attiva');
-  app.innerHTML = `${tabellaClassifica()}${bacheca().replace('<h1>Bacheca</h1>', '<h2>Bacheca</h2>')}<h2>Le squadre</h2><p class="sotto">Ordinate per crediti disponibili</p>
+  app.innerHTML = `<h1>Le squadre</h1><p class="sotto">Ordinate per crediti disponibili</p>
     <div class="griglia">${attive.map(scheda).join('')}</div>
     <h2>Squadre storiche</h2><div class="griglia">${ferme.map(scheda).join('')}</div>`;
 }
 
 function squadra(nome) {
   const s = squadre.find(x => x.squadra === nome);
-  if (!s) return home();
+  if (!s) return elencoSquadre();
   const rosa = rosaDi(nome);
   const reparti = Object.entries(RUOLI).map(([r, titolo]) => {
     const g = rosa.filter(x => x.ruolo === r);
     return `<section><h3>${titolo} <span class="muted">${g.length}</span></h3><table>${g.map(x =>
       `<tr><td>${ruolo(r)}</td><td><b>${esc(x.calciatore)}</b></td><td class="muted">${esc(x.club)}</td></tr>`).join('')}</table></section>`;
   }).join('');
-  app.innerHTML = `<p class="indietro"><a href="#/">← Tutte le squadre</a></p><h1>${esc(nome)}</h1>
+  app.innerHTML = `<p class="indietro"><a href="#/squadre">← Tutte le squadre</a></p><h1>${esc(nome)}</h1>
     <p class="sotto">${esc(s.allenatore)} · ${s.stato === 'attiva' ? `${esc(s.crediti)} crediti · ${rosa.length} calciatori` : 'non partecipa quest’anno'}</p>
     ${rosa.length ? `<div class="card rosa">${reparti}</div>` : '<p class="card">Rosa vuota.</p>'}`;
 }
@@ -175,6 +179,7 @@ function archivio() {
 function vai() {
   const [, pagina, arg] = location.hash.split('/');
   if (pagina === 'squadra') squadra(decodeURIComponent(arg || ''));
+  else if (pagina === 'squadre') elencoSquadre();
   else if (pagina === 'calciatori') elenco();
   else if (pagina === 'tagli') tagli();
   else if (pagina === 'archivio') archivio();
