@@ -135,7 +135,8 @@ function tagli(messaggio = '') {
     modulo = `<form class="card modulo" id="taglio">
       <h3>${esc(s.squadra)} · ${esc(s.crediti)} crediti</h3>
       <label>Chi tagli<select id="esce" required><option value="">Scegli…</option>${rosaDi(s.squadra).sort(perRuolo).map(voce).join('')}</select></label>
-      <label>Chi prendi<select id="entra" required><option value="">Scegli…</option>${liberi.map(voce).join('')}</select></label>
+      <label>Chi prendi<input id="cerca" type="search" placeholder="Scrivi il nome o il club" autocomplete="off">
+        <select id="entra" required aria-label="Calciatore da prendere"><option value="">Scegli…</option>${liberi.map(voce).join('')}</select></label>
       <label>Quanti crediti offri<input id="offerta" type="number" min="0" max="${esc(s.crediti)}" step="1" required></label>
       <button>Invia la richiesta</button></form>`;
   }
@@ -144,6 +145,16 @@ function tagli(messaggio = '') {
   document.getElementById('sq').onchange = e => { scelta = e.target.value; tagli(); };
   const form = document.getElementById('taglio');
   if (!form) return;
+  // La ricerca restringe l'elenco "Chi prendi"; se resta un solo nome lo seleziona.
+  const cerca = document.getElementById('cerca'), entra = document.getElementById('entra');
+  const svincolati = calciatori.filter(c => !c.fuori_lista && !rose.some(r => r.id === c.id)).sort(perRuolo);
+  cerca.oninput = () => {
+    const testo = semplice(cerca.value.trim()), prima = entra.value;
+    const trovati = svincolati.filter(c => semplice(c.calciatore + ' ' + c.club).includes(testo));
+    entra.innerHTML = `<option value="">${testo ? `${trovati.length} trovati: scegli…` : 'Scegli…'}</option>` + trovati.map(voce).join('');
+    entra.value = testo && trovati.length === 1 ? trovati[0].id : trovati.some(c => c.id === prima) ? prima : '';
+  };
+  cerca.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
   form.onsubmit = async e => {
     e.preventDefault();
     const r = { squadra: scelta, esce: document.getElementById('esce').value, entra: document.getElementById('entra').value, offerta: Number(document.getElementById('offerta').value) };
