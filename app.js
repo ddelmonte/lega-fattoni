@@ -197,7 +197,12 @@ function statistiche() {
   const periodo = tutti.filter(t => !filtroStat.stagione || t.stagione === filtroStat.stagione);
   const somma = righe => righe.filter(t => t.valido).reduce((n, t) => n + t.offerta, 0);
   const nomi = squadre.filter(s => s.stato === 'attiva').map(s => s.squadra);
-  const riepilogo = nomi.map(n => { const sue = periodo.filter(t => t.squadra === n); return { n, tagli: sue.filter(t => t.valido).length, spesi: somma(sue) }; })
+  const riepilogo = nomi.map(n => {
+    const riusciti = periodo.filter(t => t.squadra === n && t.valido);
+    // A parità di offerta resta la più recente (l'elenco è dal più nuovo al più vecchio).
+    const cara = riusciti.reduce((max, t) => (!max || t.offerta > max.offerta ? t : max), null);
+    return { n, tagli: riusciti.length, spesi: somma(riusciti), cara };
+  })
     .sort((a, b) => b.spesi - a.spesi);
   const sue = periodo.filter(t => t.squadra === filtroStat.squadra);
   const dettaglio = !filtroStat.squadra ? '' : `<div class="card scorri"><h3>${esc(filtroStat.squadra)}: ${somma(sue)} crediti spesi, ${sue.filter(t => t.valido).length} tagli</h3>
@@ -208,8 +213,10 @@ function statistiche() {
       <select id="st-squadra" aria-label="Squadra"><option value="">Tutte le squadre</option>${nomi.map(n => `<option${n === filtroStat.squadra ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <select id="st-stagione" aria-label="Stagione"><option value="">Tutte le stagioni</option>${stagioni.map(s => `<option value="${s}"${s === filtroStat.stagione ? ' selected' : ''}>Stagione ${s}</option>`).join('')}</select>
     </div>
-    ${dettaglio || `<div class="card"><table class="archivio"><tr><th>Squadra</th><th>Tagli</th><th>Crediti spesi</th></tr>${riepilogo.map(r =>
-      `<tr><td><b>${esc(r.n)}</b></td><td>${r.tagli}</td><td>${r.spesi}</td></tr>`).join('')}</table></div>`}
+    ${dettaglio || `<div class="card scorri"><table class="archivio"><tr><th>Squadra</th><th>Tagli</th><th>Crediti spesi</th><th>Offerta media</th><th>Offerta più costosa</th></tr>${riepilogo.map(r =>
+      `<tr><td><b>${esc(r.n)}</b></td><td>${r.tagli}</td><td>${r.spesi}</td>
+      <td>${r.tagli ? (r.spesi / r.tagli).toLocaleString('it-IT', { maximumFractionDigits: 1 }) : '–'}</td>
+      <td>${r.cara ? `<b>${r.cara.offerta}</b> · ${esc(r.cara.entra)} · ${esc(r.cara.data)}` : '–'}</td></tr>`).join('')}</table></div>`}
     <p class="sotto">Contano solo i tagli pubblicati e non annullati.</p>`;
   document.getElementById('st-squadra').onchange = e => { filtroStat.squadra = e.target.value; statistiche(); };
   document.getElementById('st-stagione').onchange = e => { filtroStat.stagione = e.target.value; statistiche(); };
