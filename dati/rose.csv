@@ -1,0 +1,227 @@
+squadra,stato,id,calciatore,ruolo,club,costo
+"AC ESCUSSA","non attiva",,,,,
+"Guinness team","attiva",6813,"Torriani",P,Milan,1
+"Guinness team","attiva",6650,"Sherri",P,Cagliari,1
+"Guinness team","attiva",4360,"Caprile",P,Cagliari,1
+"Guinness team","attiva",4312,"Maignan",P,Milan,1
+"Guinness team","attiva",2815,"Terracciano",P,Milan,1
+"Guinness team","attiva",3,"Radunovic",P,Cagliari,1
+"Guinness team","attiva",7599,"Lulli",D,Roma,1
+"Guinness team","attiva",7467,"Calvani",D,Frosinone,1
+"Guinness team","attiva",6956,"Solet",D,Udinese,1
+"Guinness team","attiva",6821,"Hainaut",D,Venezia,1
+"Guinness team","attiva",5641,"Chalobah T.",D,Como,1
+"Guinness team","attiva",4998,"Molina N.",D,Roma,1
+"Guinness team","attiva",4705,"Balerdi",D,Roma,1
+"Guinness team","attiva",4433,"Zortea",D,Bologna,1
+"Guinness team","attiva",7314,"Taylor K.",C,Lazio,1
+"Guinness team","attiva",6875,"Paz N.",C,Como,1
+"Guinness team","attiva",6618,"Cissè A.",C,Milan,1
+"Guinness team","attiva",6372,"Moreira",C,Milan,1
+"Guinness team","attiva",6274,"Diouf",C,Inter,1
+"Guinness team","attiva",6190,"Pisilli",C,Roma,1
+"Guinness team","attiva",4479,"Elmas",C,Atalanta,1
+"Guinness team","attiva",152,"Zielinski",C,Inter,1
+"Guinness team","attiva",7612,"Bobcek",A,Frosinone,1
+"Guinness team","attiva",7351,"Santos A.",A,Napoli,1
+"Guinness team","attiva",7017,"Douvikas",A,Como,1
+"Guinness team","attiva",6397,"Ramos G.",A,Milan,1
+"Guinness team","attiva",5995,"De Ketelaere",A,Atalanta,1
+"Guinness team","attiva",5585,"Malen",A,Roma,1
+"SuperPippo Team","attiva",6125,"Vasquez D.",P,Roma,1
+"SuperPippo Team","attiva",7332,"Bijlow",P,Genoa,0
+"SuperPippo Team","attiva",6569,"Stolz",P,Genoa,0
+"SuperPippo Team","attiva",5841,"Svilar",P,Roma,0
+"SuperPippo Team","attiva",610,"Gollini",P,Roma,0
+"SuperPippo Team","attiva",219,"Sommariva",P,Genoa,0
+"SuperPippo Team","attiva",6320,"Doekhi",D,Lazio,0
+"SuperPippo Team","attiva",5840,"Olivera",D,Napoli,0
+"SuperPippo Team","attiva",5833,"Gila",D,Milan,0
+"SuperPippo Team","attiva",5578,"Kossounou",D,Atalanta,0
+"SuperPippo Team","attiva",5526,"Scalvini",D,Atalanta,0
+"SuperPippo Team","attiva",4263,"Kabasele",D,Udinese,0
+"SuperPippo Team","attiva",2188,"Marusic",D,Lazio,0
+"SuperPippo Team","attiva",1852,"Spinazzola",D,Napoli,0
+"SuperPippo Team","attiva",6844,"Rowe",C,Atalanta,0
+"SuperPippo Team","attiva",6666,"Bernabè",C,Parma,0
+"SuperPippo Team","attiva",6398,"Isaksen",C,Lazio,0
+"SuperPippo Team","attiva",6151,"Perrone",C,Como,0
+"SuperPippo Team","attiva",4436,"Cambiaghi",C,Bologna,0
+"SuperPippo Team","attiva",2077,"Pasalic",C,Atalanta,0
+"SuperPippo Team","attiva",1850,"Kessiè",C,Atalanta,0
+"SuperPippo Team","attiva",22,"De Roon",C,Roma,0
+"SuperPippo Team","attiva",7600,"Osmajic",A,Genoa,1
+"SuperPippo Team","attiva",6204,"Kvernadze",A,Frosinone,0
+"SuperPippo Team","attiva",6052,"Hojlund",A,Napoli,0
+"SuperPippo Team","attiva",4371,"Raspadori",A,Atalanta,0
+"SuperPippo Team","attiva",2832,"Boga",A,Juventus,0
+"SuperPippo Team","attiva",531,"Berardi",A,Sassuolo,0
+"Patapata","attiva",7411,"Daffara",P,Parma,1
+"Patapata","attiva",6662,"Corvi",P,Parma,1
+"Patapata","attiva",5116,"Martinez Jo.",P,Inter,1
+"Patapata","attiva",2874,"Ghidotti",P,Parma,1
+"Patapata","attiva",2814,"Provedel",P,Inter,1
+"Patapata","attiva",1926,"Di Gennaro",P,Inter,1
+"Patapata","attiva",7219,"Bernasconi",D,Atalanta,1
+"Patapata","attiva",6766,"Kelly L.",D,Juventus,1
+"Patapata","attiva",6495,"Comuzzo",D,Torino,1
+"Patapata","attiva",6217,"Bisseck",D,Inter,1
+"Patapata","attiva",5739,"De Winter",D,Milan,1
+"Patapata","attiva",5555,"Kamara H.",D,Udinese,1
+"Patapata","attiva",5520,"Cambiaso",D,Juventus,1
+"Patapata","attiva",2514,"Stones",D,Inter,1
+"Patapata","attiva",7078,"Mastantuono",C,Fiorentina,1
+"Patapata","attiva",7070,"Sucic P.",C,Inter,1
+"Patapata","attiva",6884,"Conceicao",C,Juventus,1
+"Patapata","attiva",4973,"McKennie",C,Juventus,1
+"Patapata","attiva",4220,"Zambo Anguissa",C,Napoli,1
+"Patapata","attiva",4199,"Loftus-Cheek",C,Milan,1
+"Patapata","attiva",632,"Zaccagni",C,Lazio,1
+"Patapata","attiva",184,"Bernardeschi",C,Bologna,1
+"Patapata","attiva",7554,"Romero D.",A,Parma,1
+"Patapata","attiva",6752,"Woltemade",A,Juventus,1
+"Patapata","attiva",6646,"Adams C.",A,Torino,1
+"Patapata","attiva",4923,"Colombo",A,Genoa,1
+"Patapata","attiva",4359,"Piccoli",A,Bologna,1
+"Patapata","attiva",7623,"Gnonto",A,Fiorentina,0
+"Stella Rossa","attiva",7533,"Happonen",P,Bologna,1
+"Stella Rossa","attiva",7172,"Pessina Mas.",P,Bologna,1
+"Stella Rossa","attiva",6403,"Christensen O.",P,Fiorentina,1
+"Stella Rossa","attiva",2521,"De Gea",P,Fiorentina,1
+"Stella Rossa","attiva",158,"Lezzerini",P,Fiorentina,1
+"Stella Rossa","attiva",133,"Skorupski",P,Bologna,1
+"Stella Rossa","attiva",6727,"Couto",D,Como,1
+"Stella Rossa","attiva",6042,"Lucumì",D,Juventus,1
+"Stella Rossa","attiva",5514,"Vasquez",D,Genoa,1
+"Stella Rossa","attiva",5022,"Pavlovic",D,Milan,1
+"Stella Rossa","attiva",4994,"Vojvoda",D,Udinese,1
+"Stella Rossa","attiva",4976,"Kalulu",D,Juventus,1
+"Stella Rossa","attiva",4952,"Monterisi",D,Frosinone,1
+"Stella Rossa","attiva",554,"Zappacosta",D,Atalanta,1
+"Stella Rossa","attiva",7551,"Schmid",C,Frosinone,1
+"Stella Rossa","attiva",7129,"Rodriguez Je.",C,Como,1
+"Stella Rossa","attiva",6684,"Ekkelenkamp",C,Udinese,1
+"Stella Rossa","attiva",6678,"Liberali",C,Como,1
+"Stella Rossa","attiva",6677,"Adzic",C,Sassuolo,1
+"Stella Rossa","attiva",5791,"Frendrup",C,Genoa,1
+"Stella Rossa","attiva",4465,"Fagioli",C,Fiorentina,1
+"Stella Rossa","attiva",2766,"Zaniolo",C,Udinese,1
+"Stella Rossa","attiva",2423,"Pulisic",C,Milan,1
+"Stella Rossa","attiva",7622,"Robinho Junior",A,Genoa,1
+"Stella Rossa","attiva",6519,"Camarda",A,Milan,1
+"Stella Rossa","attiva",5436,"Raimondo",A,Frosinone,1
+"Stella Rossa","attiva",4871,"Thuram",A,Inter,1
+"Stella Rossa","attiva",2137,"Scamacca",A,Atalanta,1
+"longobarda","attiva",7626,"Pompei",P,Atalanta,1
+"longobarda","attiva",7534,"Renzetti",P,Lazio,1
+"longobarda","attiva",7337,"Motta",P,Lazio,1
+"longobarda","attiva",6482,"Mandas",P,Lazio,1
+"longobarda","attiva",4431,"Carnesecchi",P,Atalanta,1
+"longobarda","attiva",4,"Sportiello",P,Atalanta,1
+"longobarda","attiva",7563,"Favasuli",D,Napoli,1
+"longobarda","attiva",7485,"Mangas",D,Monza,1
+"longobarda","attiva",5877,"Carlos Augusto",D,Inter,1
+"longobarda","attiva",5862,"Valeri",D,Parma,1
+"longobarda","attiva",5620,"Tavares N.",D,Lazio,1
+"longobarda","attiva",2788,"Bremer",D,Juventus,1
+"longobarda","attiva",7625,"Goncalves P.",C,Fiorentina,1
+"longobarda","attiva",7472,"Calò",C,Frosinone,1
+"longobarda","attiva",7436,"Alajbegovic",C,Juventus,1
+"longobarda","attiva",7223,"Vergara",C,Napoli,1
+"longobarda","attiva",5687,"Vlasic",C,Torino,1
+"longobarda","attiva",2848,"Frattesi",C,Lazio,1
+"longobarda","attiva",2517,"De Bruyne",C,Napoli,1
+"longobarda","attiva",2379,"Rabiot",C,Milan,1
+"longobarda","attiva",2167,"Orsolini",C,Bologna,1
+"longobarda","attiva",7561,"Lontani",A,Parma,1
+"longobarda","attiva",7546,"Robinson J.",A,Monza,1
+"longobarda","attiva",7071,"Esposito F.P.",A,Inter,1
+"longobarda","attiva",7023,"Pellegrino M.",A,Fiorentina,1
+"longobarda","attiva",6967,"Diao",A,Como,1
+"longobarda","attiva",2764,"Martinez L.",A,Inter,1
+"longobarda","attiva",2097,"Kean",A,Como,1
+"Stokazzo FC","attiva",7611,"Mrozek",P,Udinese,0
+"Stokazzo FC","attiva",6462,"Okoye",P,Udinese,0
+"Stokazzo FC","attiva",2845,"Contini",P,Napoli,0
+"Stokazzo FC","attiva",2170,"Milinkovic-Savic V.",P,Napoli,0
+"Stokazzo FC","attiva",572,"Meret",P,Napoli,0
+"Stokazzo FC","attiva",543,"Padelli",P,Udinese,0
+"Stokazzo FC","attiva",7181,"Wesley",D,Roma,0
+"Stokazzo FC","attiva",6869,"Ramon",D,Como,0
+"Stokazzo FC","attiva",6664,"Delprato",D,Parma,0
+"Stokazzo FC","attiva",6642,"Coco",D,Torino,0
+"Stokazzo FC","attiva",6485,"Kristensen T.",D,Atalanta,0
+"Stokazzo FC","attiva",5982,"Spence",D,Inter,0
+"Stokazzo FC","attiva",5750,"Ostigard",D,Genoa,0
+"Stokazzo FC","attiva",4657,"Celik",D,Juventus,0
+"Stokazzo FC","attiva",7535,"Fitz-Jim",C,Torino,1
+"Stokazzo FC","attiva",6827,"Njie",C,Fiorentina,1
+"Stokazzo FC","attiva",5422,"Zalewski",C,Atalanta,1
+"Stokazzo FC","attiva",7126,"Baturina",C,Como,0
+"Stokazzo FC","attiva",6010,"Fazzini",C,Cagliari,0
+"Stokazzo FC","attiva",5823,"Baldanzi",C,Genoa,0
+"Stokazzo FC","attiva",5792,"Ederson D.S.",C,Atalanta,0
+"Stokazzo FC","attiva",1870,"Barella",C,Inter,0
+"Stokazzo FC","attiva",5734,"Soulè",A,Roma,0
+"Stokazzo FC","attiva",5694,"Beto",A,Fiorentina,0
+"Stokazzo FC","attiva",5637,"Davis K.",A,Udinese,0
+"Stokazzo FC","attiva",4463,"Esposito Se.",A,Sassuolo,0
+"Stokazzo FC","attiva",2061,"Simeone",A,Torino,0
+"Stokazzo FC","attiva",2038,"Pinamonti",A,Lazio,0
+"spiderpork","attiva",7603,"Grabara",P,Juventus,1
+"spiderpork","attiva",7457,"Mascardi",P,Torino,1
+"spiderpork","attiva",7363,"Siviero",P,Torino,1
+"spiderpork","attiva",6534,"Perri",P,Torino,1
+"spiderpork","attiva",4964,"Vicario",P,Juventus,1
+"spiderpork","attiva",1930,"Pinsoglio",P,Juventus,1
+"spiderpork","attiva",7469,"Bracaglia",D,Frosinone,1
+"spiderpork","attiva",6893,"Kempf",D,Como,1
+"spiderpork","attiva",4807,"Hermoso",D,Roma,1
+"spiderpork","attiva",4751,"Tomori",D,Milan,1
+"spiderpork","attiva",4409,"Rrahmani",D,Napoli,1
+"spiderpork","attiva",4317,"Ndicka",D,Roma,1
+"spiderpork","attiva",2816,"Di Lorenzo",D,Napoli,1
+"spiderpork","attiva",254,"Dimarco",D,Inter,1
+"spiderpork","attiva",5589,"Konè M.",C,Roma,1
+"spiderpork","attiva",4856,"Chukwueze",C,Milan,1
+"spiderpork","attiva",4287,"Lobotka",C,Napoli,1
+"spiderpork","attiva",4179,"Gonzalez N.",C,Juventus,1
+"spiderpork","attiva",2765,"Odgaard",C,Bologna,1
+"spiderpork","attiva",2194,"Calhanoglu",C,Inter,1
+"spiderpork","attiva",827,"Locatelli",C,Juventus,1
+"spiderpork","attiva",779,"Cristante",C,Roma,1
+"spiderpork","attiva",7347,"Bowie",A,Sassuolo,1
+"spiderpork","attiva",6831,"Neres",A,Napoli,1
+"spiderpork","attiva",6164,"Vitinha O.",A,Genoa,1
+"spiderpork","attiva",5951,"Kolo Muani",A,Juventus,1
+"spiderpork","attiva",4896,"Maldini",A,Cagliari,1
+"spiderpork","attiva",309,"Dybala",A,Roma,1
+"Tranfolantus","non attiva",,,,,
+"CUBA LIBRE","attiva",6966,"Butez",P,Como,1
+"CUBA LIBRE","attiva",6344,"Sanchez Ro.",P,Como,1
+"CUBA LIBRE","attiva",4867,"Turati",P,Sassuolo,1
+"CUBA LIBRE","attiva",4236,"Muric",P,Sassuolo,1
+"CUBA LIBRE","attiva",2809,"Vigorito",P,Como,1
+"CUBA LIBRE","attiva",2127,"Satalino",P,Sassuolo,1
+"CUBA LIBRE","attiva",7012,"Provstgaard",D,Lazio,1
+"CUBA LIBRE","attiva",6672,"Idzes",D,Sassuolo,1
+"CUBA LIBRE","attiva",6531,"Jimenez A.",D,Fiorentina,1
+"CUBA LIBRE","attiva",4734,"Miranda J.",D,Bologna,1
+"CUBA LIBRE","attiva",4210,"Mina",D,Cagliari,1
+"CUBA LIBRE","attiva",4159,"Akanji",D,Inter,1
+"CUBA LIBRE","attiva",2296,"Mancini",D,Roma,1
+"CUBA LIBRE","attiva",2120,"Bastoni",D,Inter,1
+"CUBA LIBRE","attiva",7556,"Mora",C,Roma,1
+"CUBA LIBRE","attiva",5800,"Gudmundsson A.",C,Lazio,1
+"CUBA LIBRE","attiva",5685,"Koopmeiners",C,Juventus,1
+"CUBA LIBRE","attiva",5559,"Da Cunha",C,Como,1
+"CUBA LIBRE","attiva",5507,"Busio",C,Venezia,1
+"CUBA LIBRE","attiva",4777,"McTominay",C,Napoli,1
+"CUBA LIBRE","attiva",2606,"Modric",C,Milan,1
+"CUBA LIBRE","attiva",536,"Politano",C,Napoli,1
+"CUBA LIBRE","attiva",7523,"Varela G.",A,Monza,1
+"CUBA LIBRE","attiva",6556,"Noslin",A,Lazio,1
+"CUBA LIBRE","attiva",6530,"Ghedjemis",A,Frosinone,1
+"CUBA LIBRE","attiva",6435,"Krstovic",A,Atalanta,1
+"CUBA LIBRE","attiva",6434,"Yildiz",A,Juventus,1
+"CUBA LIBRE","attiva",6060,"Laurientè",A,Sassuolo,1
