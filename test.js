@@ -25,8 +25,9 @@ assert.deepStrictEqual(esiti([R('Patapata', pa, libero[0], 3), R('spiderpork', s
 assert.deepStrictEqual(esiti([R('spiderpork', sp, libero[0], 5), R('Patapata', pa, libero[0], 5)]), [false, true]);
 // alternative sullo stesso taglio: passa la prima che può vincere
 assert.deepStrictEqual(esiti([R('Patapata', pa, libero[0], 2), R('Patapata', pa, libero[1], 2), R('Patapata', pa, libero[2], 2), R('spiderpork', sp, libero[0], 9)]), [false, true, false, true]);
-// crediti (longobarda ne ha 32): salta l'ultima inviata e il calciatore torna disputabile
-assert.deepStrictEqual(esiti([R('longobarda', lo, libero[0], 20), R('longobarda', lo2, libero[1], 20), R('Patapata', pa, libero[1], 1)]), [true, false, true]);
+// crediti: due offerte da più di metà del saldo, salta l'ultima inviata e il calciatore torna disputabile
+const meta = Math.floor(Number(base.squadre.find(s => s.squadra === 'longobarda').crediti) / 2) + 1;
+assert.deepStrictEqual(esiti([R('longobarda', lo, libero[0], meta), R('longobarda', lo2, libero[1], meta), R('Patapata', pa, libero[1], 1)]), [true, false, true]);
 // stesso invio ripetuto con offerta nuova: vale l'ultimo
 assert.deepStrictEqual(esiti([R('Patapata', pa, libero[0], 2), R('Patapata', pa, libero[0], 11)]), [false, true]);
 // due tagli diversi per lo stesso calciatore: ne passa uno
