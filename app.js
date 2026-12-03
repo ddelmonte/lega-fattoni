@@ -139,7 +139,8 @@ function tagli(messaggio = '') {
       <label>Quanti crediti offri<input id="offerta" type="number" min="0" max="${esc(s.crediti)}" step="1" required></label>
       <button>Invia la richiesta</button></form>`;
   }
-  app.innerHTML = testa + selettore + modulo + regole;
+  app.innerHTML = testa + selettore + modulo + regole + '<section id="statistiche"></section>';
+  statistiche();
   document.getElementById('sq').onchange = e => { scelta = e.target.value; tagli(); };
   const form = document.getElementById('taglio');
   if (!form) return;
@@ -156,6 +157,51 @@ function tagli(messaggio = '') {
     } catch { esito = 'Collegamento non riuscito: non è certo che la richiesta sia arrivata. Puoi rimandarla, un doppione non conta due volte.'; }
     tagli(esito);
   };
+}
+
+// ---- Statistiche per squadra ----
+const filtroStat = { squadra: '', stagione: null };
+// La stagione va da luglio a giugno: "2026/27".
+const stagioneDi = (anno, mese) => { const a = mese >= 7 ? anno : anno - 1; return `${a}/${String(a + 1).slice(2)}`; };
+
+// Tutti i tagli pubblicati: vecchio Foglio e richieste del sito.
+function tagliPubblicati() {
+  const vecchi = window.STORICO.filter(r => new Date(r[6]) <= new Date()).map(([data, squadra, esce, entra, offerta, note]) => {
+    const [, mese, anno] = data.split('/').map(Number);
+    return { data, ordine: data.split('/').reverse().join(''), stagione: stagioneDi(anno, mese), squadra, esce, entra, offerta: Number(offerta) || 0, note, valido: !/annullat/i.test(entra + note) };
+  });
+  const nuovi = operazioni.map(o => {
+    const d = new Date(o.data);
+    return { data: d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' }), ordine: o.data.slice(0, 10).replace(/-/g, ''),
+      stagione: stagioneDi(d.getFullYear(), d.getMonth() + 1), squadra: o.squadra, esce: nomeDi(o.esce), entra: nomeDi(o.entra), offerta: o.offerta, note: o.motivo, valido: o.esito === 'ok' };
+  });
+  return [...vecchi, ...nuovi].sort((a, b) => b.ordine.localeCompare(a.ordine));
+}
+
+function statistiche() {
+  const box = document.getElementById('statistiche');
+  const tutti = tagliPubblicati();
+  const stagioni = [...new Set(tutti.map(t => t.stagione))].sort().reverse();
+  if (filtroStat.stagione === null) filtroStat.stagione = stagioni[0] || '';
+  const periodo = tutti.filter(t => !filtroStat.stagione || t.stagione === filtroStat.stagione);
+  const somma = righe => righe.filter(t => t.valido).reduce((n, t) => n + t.offerta, 0);
+  const nomi = squadre.filter(s => s.stato === 'attiva').map(s => s.squadra);
+  const riepilogo = nomi.map(n => { const sue = periodo.filter(t => t.squadra === n); return { n, tagli: sue.filter(t => t.valido).length, spesi: somma(sue) }; })
+    .sort((a, b) => b.spesi - a.spesi);
+  const sue = periodo.filter(t => t.squadra === filtroStat.squadra);
+  const dettaglio = !filtroStat.squadra ? '' : `<div class="card scorri"><h3>${esc(filtroStat.squadra)}: ${somma(sue)} crediti spesi, ${sue.filter(t => t.valido).length} tagli</h3>
+    ${sue.length ? `<table class="archivio"><tr><th>Data</th><th>Tagliato</th><th>Preso</th><th>Offerta</th><th>Note</th></tr>${sue.map(t =>
+      `<tr${t.valido ? '' : ' class="annullata"'}><td>${esc(t.data)}</td><td>${esc(t.esce)}</td><td>${esc(t.entra)}</td><td>${t.offerta}</td><td>${esc(t.note)}</td></tr>`).join('')}</table>` : '<p>Nessun taglio in questo periodo.</p>'}</div>`;
+  box.innerHTML = `<h2>Statistiche per squadra</h2>
+    <div class="card filtri scelta">
+      <select id="st-squadra" aria-label="Squadra"><option value="">Tutte le squadre</option>${nomi.map(n => `<option${n === filtroStat.squadra ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <select id="st-stagione" aria-label="Stagione"><option value="">Tutte le stagioni</option>${stagioni.map(s => `<option value="${s}"${s === filtroStat.stagione ? ' selected' : ''}>Stagione ${s}</option>`).join('')}</select>
+    </div>
+    ${dettaglio || `<div class="card"><table class="archivio"><tr><th>Squadra</th><th>Tagli</th><th>Crediti spesi</th></tr>${riepilogo.map(r =>
+      `<tr><td><b>${esc(r.n)}</b></td><td>${r.tagli}</td><td>${r.spesi}</td></tr>`).join('')}</table></div>`}
+    <p class="sotto">Contano solo i tagli pubblicati e non annullati.</p>`;
+  document.getElementById('st-squadra').onchange = e => { filtroStat.squadra = e.target.value; statistiche(); };
+  document.getElementById('st-stagione').onchange = e => { filtroStat.stagione = e.target.value; statistiche(); };
 }
 
 function archivio() {
